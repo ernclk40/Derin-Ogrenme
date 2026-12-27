@@ -1,0 +1,241 @@
+{
+  "zipf": {
+    "farkli_kelime": 108131,
+    "toplam_kullanim": 9128681,
+    "kapsama_10k": 0.9421,
+    "en_sik_20": [
+      [
+        "the",
+        529753
+      ],
+      [
+        "and",
+        258038
+      ],
+      [
+        "a",
+        256817
+      ],
+      [
+        "of",
+        230096
+      ],
+      [
+        "to",
+        212541
+      ],
+      [
+        "is",
+        167548
+      ],
+      [
+        "in",
+        148539
+      ],
+      [
+        "it",
+        124849
+      ],
+      [
+        "i",
+        122942
+      ],
+      [
+        "this",
+        119750
+      ],
+      [
+        "that",
+        108852
+      ],
+      [
+        "was",
+        76006
+      ],
+      [
+        "as",
+        72863
+      ],
+      [
+        "for",
+        69571
+      ],
+      [
+        "movie",
+        69406
+      ],
+      [
+        "with",
+        69163
+      ],
+      [
+        "but",
+        66306
+      ],
+      [
+        "film",
+        61681
+      ],
+      [
+        "on",
+        53913
+      ],
+      [
+        "not",
+        48131
+      ]
+    ]
+  },
+  "olasilik": {
+    "emin_orani": 0.6833,
+    "kararsiz_orani": 0.05
+  },
+  "roc": {
+    "auc": 0.9355,
+    "en_iyi_esik": 0.38,
+    "en_iyi_esik_accuracy": 0.8698
+  },
+  "kelimeler": {
+    "en_olumsuz": [
+      [
+        "worst",
+        0.063
+      ],
+      [
+        "waste",
+        0.087
+      ],
+      [
+        "awful",
+        0.09
+      ],
+      [
+        "poorly",
+        0.093
+      ],
+      [
+        "terrible",
+        0.104
+      ],
+      [
+        "forgettable",
+        0.112
+      ],
+      [
+        "unfunny",
+        0.117
+      ],
+      [
+        "mediocre",
+        0.119
+      ],
+      [
+        "mst",
+        0.128
+      ],
+      [
+        "redeeming",
+        0.137
+      ],
+      [
+        "boring",
+        0.138
+      ],
+      [
+        "stinker",
+        0.138
+      ],
+      [
+        "generous",
+        0.139
+      ],
+      [
+        "lousy",
+        0.142
+      ],
+      [
+        "lame",
+        0.143
+      ]
+    ],
+    "en_olumlu": [
+      [
+        "excellent",
+        0.825
+      ],
+      [
+        "perfect",
+        0.817
+      ],
+      [
+        "gem",
+        0.81
+      ],
+      [
+        "amazing",
+        0.794
+      ],
+      [
+        "terrific",
+        0.793
+      ],
+      [
+        "wonderful",
+        0.787
+      ],
+      [
+        "ramones",
+        0.787
+      ],
+      [
+        "wonderfully",
+        0.785
+      ],
+      [
+        "brilliant",
+        0.784
+      ],
+      [
+        "great",
+        0.784
+      ],
+      [
+        "brilliantly",
+        0.784
+      ],
+      [
+        "marie",
+        0.783
+      ],
+      [
+        "highly",
+        0.78
+      ],
+      [
+        "refreshing",
+        0.778
+      ],
+      [
+        "extraordinary",
+        0.778
+      ]
+    ]
+  },
+  "cumleler": [
+    {
+      "cumle": "This movie was fantastic, I loved the acting and the story",
+      "lstm": 0.808,
+      "multi_hot_dense": 0.76
+    },
+    {
+      "cumle": "Terrible film, boring plot and a complete waste of time",
+      "lstm": 0.008,
+      "multi_hot_dense": 0.204
+    },
+    {
+      "cumle": "The film was not good at all",
+      "lstm": 0.506,
+      "multi_hot_dense": 0.453
+    }
+  ]
+}

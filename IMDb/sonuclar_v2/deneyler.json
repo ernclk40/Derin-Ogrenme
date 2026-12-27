@@ -1,0 +1,143 @@
+[
+  {
+    "deney": "Baseline",
+    "lstm_birim": 64,
+    "dropout": 0.5,
+    "parametre_sayisi": 673089,
+    "calisan_epoch": 4,
+    "en_iyi_epoch": 2,
+    "en_iyi_val_loss": 0.3522,
+    "test_accuracy": 0.8652,
+    "test_f1": 0.865,
+    "gecmis": {
+      "accuracy": [
+        0.7705,
+        0.8841,
+        0.9041,
+        0.9177
+      ],
+      "loss": [
+        0.4758,
+        0.2998,
+        0.2555,
+        0.2262
+      ],
+      "val_accuracy": [
+        0.8434,
+        0.86,
+        0.8578,
+        0.8272
+      ],
+      "val_loss": [
+        0.3667,
+        0.3522,
+        0.3719,
+        0.4604
+      ]
+    },
+    "karisiklik": [
+      [
+        4461,
+        479
+      ],
+      [
+        858,
+        4119
+      ]
+    ]
+  },
+  {
+    "deney": "Deney 1 - Dropout 0.2",
+    "lstm_birim": 64,
+    "dropout": 0.2,
+    "parametre_sayisi": 673089,
+    "calisan_epoch": 4,
+    "en_iyi_epoch": 2,
+    "en_iyi_val_loss": 0.334,
+    "test_accuracy": 0.8631,
+    "test_f1": 0.8631,
+    "gecmis": {
+      "accuracy": [
+        0.7817,
+        0.8837,
+        0.9075,
+        0.922
+      ],
+      "loss": [
+        0.4624,
+        0.2956,
+        0.2473,
+        0.2101
+      ],
+      "val_accuracy": [
+        0.8485,
+        0.8634,
+        0.8404,
+        0.8467
+      ],
+      "val_loss": [
+        0.3613,
+        0.334,
+        0.3999,
+        0.3914
+      ]
+    },
+    "karisiklik": [
+      [
+        4327,
+        613
+      ],
+      [
+        745,
+        4232
+      ]
+    ]
+  },
+  {
+    "deney": "Deney 2 - LSTM 128",
+    "lstm_birim": 128,
+    "dropout": 0.5,
+    "parametre_sayisi": 738945,
+    "calisan_epoch": 4,
+    "en_iyi_epoch": 2,
+    "en_iyi_val_loss": 0.3344,
+    "test_accuracy": 0.8657,
+    "test_f1": 0.8656,
+    "gecmis": {
+      "accuracy": [
+        0.7818,
+        0.8797,
+        0.9011,
+        0.9189
+      ],
+      "loss": [
+        0.4639,
+        0.3091,
+        0.2576,
+        0.2224
+      ],
+      "val_accuracy": [
+        0.8363,
+        0.8634,
+        0.8455,
+        0.8073
+      ],
+      "val_loss": [
+        0.4025,
+        0.3344,
+        0.3684,
+        0.4326
+      ]
+    },
+    "karisiklik": [
+      [
+        4375,
+        565
+      ],
+      [
+        767,
+        4210
+      ]
+    ]
+  }
+]

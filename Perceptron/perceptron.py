@@ -1,8 +1,8 @@
 X = [[0,0],[0,1],[1,0],[1,1]]
 y = [0, 0, 0, 1]                # AND kapısı
 
-w = [0.40, -0.52]               # elle seçtiğimiz başlangıç ağırlıkları
-b = 0.66                        # elle seçtiğimiz bias
+w = [0.50, -0.72]               # elle seçtiğimiz başlangıç ağırlıkları
+b = 0.30                        # elle seçtiğimiz bias
 lr, epoch = 0.1, 0
 
 while True:

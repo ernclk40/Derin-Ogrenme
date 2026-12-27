@@ -1,0 +1,133 @@
+{
+  "ortam": {
+    "tensorflow": "2.21.0",
+    "python": "3.13.16",
+    "gpu": [
+      "/physical_device:GPU:0"
+    ]
+  },
+  "veri": {
+    "temizlik_sonrasi_yorum": 49582,
+    "sinif_dagilimi": {
+      "positive": 24884,
+      "negative": 24698
+    },
+    "kelime_sayisi_ozet": {
+      "count": 49582.0,
+      "mean": 231.35,
+      "std": 171.54,
+      "min": 4.0,
+      "25%": 126.0,
+      "50%": 173.0,
+      "75%": 281.0,
+      "max": 2470.0
+    },
+    "egitim_ornek": 39665,
+    "test_ornek": 9917
+  },
+  "hiperparametreler": {
+    "KELIME_SAYISI": 10000,
+    "DIZI_UZUNLUGU": 200,
+    "GOMME_BOYUTU": 64,
+    "LSTM_BIRIM": 64,
+    "dropout": 0.5,
+    "batch_size": 64,
+    "max_epoch": 10,
+    "patience": 2
+  },
+  "model": {
+    "toplam_parametre": 673089,
+    "katmanlar": [
+      {
+        "ad": "embedding",
+        "tip": "Embedding",
+        "parametre": 640000
+      },
+      {
+        "ad": "lstm",
+        "tip": "LSTM",
+        "parametre": 33024
+      },
+      {
+        "ad": "dropout",
+        "tip": "Dropout",
+        "parametre": 0
+      },
+      {
+        "ad": "dense",
+        "tip": "Dense",
+        "parametre": 65
+      }
+    ]
+  },
+  "egitim": {
+    "calisan_epoch": 4,
+    "en_iyi_epoch": 2,
+    "gecmis": {
+      "accuracy": [
+        0.7705,
+        0.8841,
+        0.9041,
+        0.9177
+      ],
+      "loss": [
+        0.4758,
+        0.2998,
+        0.2555,
+        0.2262
+      ],
+      "val_accuracy": [
+        0.8434,
+        0.86,
+        0.8578,
+        0.8272
+      ],
+      "val_loss": [
+        0.3667,
+        0.3522,
+        0.3719,
+        0.4604
+      ]
+    }
+  },
+  "test": {
+    "accuracy": 0.8652,
+    "classification_report": {
+      "negative": {
+        "precision": 0.8386914833615341,
+        "recall": 0.9030364372469636,
+        "f1-score": 0.8696754069597427,
+        "support": 4940.0
+      },
+      "positive": {
+        "precision": 0.8958242714223575,
+        "recall": 0.8276069921639542,
+        "f1-score": 0.8603655352480418,
+        "support": 4977.0
+      },
+      "accuracy": 0.8651810023192498,
+      "macro avg": {
+        "precision": 0.8672578773919458,
+        "recall": 0.8653217147054588,
+        "f1-score": 0.8650204711038922,
+        "support": 9917.0
+      },
+      "weighted avg": {
+        "precision": 0.8673644576661341,
+        "recall": 0.8651810023192498,
+        "f1-score": 0.8650031036917044,
+        "support": 9917.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        4461,
+        479
+      ],
+      [
+        858,
+        4119
+      ]
+    ]
+  }
+}

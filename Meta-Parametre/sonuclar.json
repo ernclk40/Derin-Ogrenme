@@ -1,0 +1,257 @@
+{
+  "seed": 16,
+  "epochs": 300,
+  "n_samples": 21,
+  "baseline": {
+    "activation": "ReLU",
+    "lr": 0.1,
+    "optimizer": "SGD",
+    "initializer": "normal",
+    "num_hidden_layers": 1,
+    "num_neurons": 2
+  },
+  "experiments": {
+    "deney1_aktivasyon": {
+      "title": "Tablo 1. Aktivasyon Fonksiyonlarının Değişimi (LR=0.1, SGD, normal, 1 katman, 2 nöron)",
+      "param_col": "Aktivasyon Fonksiyonu",
+      "best_label": "Hiperbolik Tanjant",
+      "rows": [
+        {
+          "param": "Lineer",
+          "MSE": 0.009166,
+          "RMSE": 0.095739,
+          "R2": 0.982501,
+          "Sure_sn": 13.43,
+          "is_best": false
+        },
+        {
+          "param": "Sigmoid",
+          "MSE": 0.000187,
+          "RMSE": 0.013683,
+          "R2": 0.999643,
+          "Sure_sn": 15.3295,
+          "is_best": false
+        },
+        {
+          "param": "Hiperbolik Tanjant",
+          "MSE": 0.000167,
+          "RMSE": 0.012937,
+          "R2": 0.99968,
+          "Sure_sn": 13.2398,
+          "is_best": true
+        },
+        {
+          "param": "ReLU",
+          "MSE": 0.006293,
+          "RMSE": 0.079329,
+          "R2": 0.987986,
+          "Sure_sn": 12.3856,
+          "is_best": false
+        },
+        {
+          "param": "LeakyReLU",
+          "MSE": 0.006288,
+          "RMSE": 0.079296,
+          "R2": 0.987996,
+          "Sure_sn": 12.7288,
+          "is_best": false
+        },
+        {
+          "param": "ELU",
+          "MSE": 0.00682,
+          "RMSE": 0.082582,
+          "R2": 0.98698,
+          "Sure_sn": 12.3807,
+          "is_best": false
+        },
+        {
+          "param": "SiLU",
+          "MSE": 0.011746,
+          "RMSE": 0.108379,
+          "R2": 0.977576,
+          "Sure_sn": 12.6081,
+          "is_best": false
+        }
+      ]
+    },
+    "deney2_ogrenme_orani": {
+      "title": "Tablo 2. Öğrenme Oranının Değişimi (ReLU, SGD, normal, 1 katman, 2 nöron)",
+      "param_col": "Öğrenme Oranı",
+      "best_label": "0.1",
+      "rows": [
+        {
+          "param": "0.1",
+          "MSE": 0.006293,
+          "RMSE": 0.079329,
+          "R2": 0.987986,
+          "Sure_sn": 12.7899,
+          "is_best": true
+        },
+        {
+          "param": "0.01",
+          "MSE": 0.026995,
+          "RMSE": 0.164303,
+          "R2": 0.948463,
+          "Sure_sn": 12.8815,
+          "is_best": false
+        },
+        {
+          "param": "0.001",
+          "MSE": 0.323001,
+          "RMSE": 0.568331,
+          "R2": 0.383362,
+          "Sure_sn": 12.587,
+          "is_best": false
+        }
+      ]
+    },
+    "deney3_optimizer": {
+      "title": "Tablo 3. Öğrenme Oranı Ayar Yönteminin Değişimi (ReLU, LR=0.1, normal, 1 katman, 2 nöron)",
+      "param_col": "Ayar Yöntemi (Optimizer)",
+      "best_label": "Adam",
+      "rows": [
+        {
+          "param": "SGD",
+          "MSE": 0.006293,
+          "RMSE": 0.079329,
+          "R2": 0.987986,
+          "Sure_sn": 13.1561,
+          "is_best": false
+        },
+        {
+          "param": "RMSProp",
+          "MSE": 0.039866,
+          "RMSE": 0.199665,
+          "R2": 0.923892,
+          "Sure_sn": 13.278,
+          "is_best": false
+        },
+        {
+          "param": "Adam",
+          "MSE": 0.006293,
+          "RMSE": 0.079326,
+          "R2": 0.987987,
+          "Sure_sn": 13.19,
+          "is_best": true
+        }
+      ]
+    },
+    "deney4_dagilim": {
+      "title": "Tablo 4. Ağırlık Başlangıç Dağılımlarının Değişimi (ReLU, LR=0.1, SGD, 1 katman, 2 nöron)",
+      "param_col": "Olasılık Dağılımı",
+      "best_label": "uniform",
+      "rows": [
+        {
+          "param": "normal",
+          "MSE": 0.006293,
+          "RMSE": 0.079329,
+          "R2": 0.987986,
+          "Sure_sn": 12.5773,
+          "is_best": false
+        },
+        {
+          "param": "uniform",
+          "MSE": 0.006277,
+          "RMSE": 0.079225,
+          "R2": 0.988017,
+          "Sure_sn": 12.7336,
+          "is_best": true
+        }
+      ]
+    },
+    "deney5_katman_sayisi": {
+      "title": "Tablo 5. Gizli Katman Sayısının Değişimi (ReLU, LR=0.1, SGD, normal, 2 nöron)",
+      "param_col": "Gizli Katman Sayısı",
+      "best_label": "1",
+      "rows": [
+        {
+          "param": "1",
+          "MSE": 0.006293,
+          "RMSE": 0.079329,
+          "R2": 0.987986,
+          "Sure_sn": 13.0374,
+          "is_best": true
+        },
+        {
+          "param": "2",
+          "MSE": 0.52381,
+          "RMSE": 0.723747,
+          "R2": 0.0,
+          "Sure_sn": 12.6585,
+          "is_best": false
+        },
+        {
+          "param": "5",
+          "MSE": 0.52381,
+          "RMSE": 0.723747,
+          "R2": 0.0,
+          "Sure_sn": 12.8462,
+          "is_best": false
+        },
+        {
+          "param": "10",
+          "MSE": 0.52381,
+          "RMSE": 0.723747,
+          "R2": 0.0,
+          "Sure_sn": 14.3969,
+          "is_best": false
+        },
+        {
+          "param": "20",
+          "MSE": 0.52381,
+          "RMSE": 0.723747,
+          "R2": 0.0,
+          "Sure_sn": 14.5132,
+          "is_best": false
+        }
+      ]
+    },
+    "deney6_noron_sayisi": {
+      "title": "Tablo 6. Gizli Katmandaki Nöron Sayısının Değişimi (ReLU, LR=0.1, SGD, normal, 1 katman)",
+      "param_col": "Nöron Sayısı",
+      "best_label": "50",
+      "rows": [
+        {
+          "param": "2",
+          "MSE": 0.006293,
+          "RMSE": 0.079329,
+          "R2": 0.987986,
+          "Sure_sn": 13.1653,
+          "is_best": false
+        },
+        {
+          "param": "5",
+          "MSE": 0.001874,
+          "RMSE": 0.043286,
+          "R2": 0.996423,
+          "Sure_sn": 13.4007,
+          "is_best": false
+        },
+        {
+          "param": "10",
+          "MSE": 0.001822,
+          "RMSE": 0.042683,
+          "R2": 0.996522,
+          "Sure_sn": 13.814,
+          "is_best": false
+        },
+        {
+          "param": "20",
+          "MSE": 0.000925,
+          "RMSE": 0.03041,
+          "R2": 0.998235,
+          "Sure_sn": 16.3556,
+          "is_best": false
+        },
+        {
+          "param": "50",
+          "MSE": 0.000531,
+          "RMSE": 0.02305,
+          "R2": 0.998986,
+          "Sure_sn": 12.701,
+          "is_best": true
+        }
+      ]
+    }
+  }
+}
