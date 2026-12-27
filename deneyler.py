@@ -27,8 +27,10 @@ def tablo(dosya, konu):
 
     if konu == "karaciger":
         df = pd.read_csv(dosya, header=None)
+        if str(df.iloc[0, -1]).strip().lower() == "dataset":
+            df = pd.read_csv(dosya, skiprows=1, header=None)
         if df.shape[1] != 11:
-            raise ValueError("ILPD için başlıksız 11 sütun bekleniyor.")
+            raise ValueError("ILPD için 11 sütun bekleniyor.")
         df.columns = ["yas", "cinsiyet", "tb", "db", "alkphos", "sgpt", "sgot",
                       "protein", "albumin", "oran", "sinif"]
         hedef = "sinif"
@@ -89,7 +91,7 @@ def deney(konu, dosya, epoch=10, batch=32, cikti="sonuclar"):
     plan = {
         "diyabet": [("dar", [16], 0), ("genis", [64], 0), ("derin", [64, 16], 0),
                     ("drop20", [64, 16], .2), ("drop40", [64, 16], .4)],
-        "karaciger": [("lojistik", [], 0), ("dnn", [32, 8], .2)],
+        "karaciger": [("lojistik", [], 0), ("orman", [], 0), ("svm", [], 0), ("dnn", [32, 8], .2)],
         "imdb": [("lstm", [32], 0), ("lstm_dropout", [32], .35)],
         "jetson": [("lstm", [16], 0), ("lstm_dropout", [16], .35)]
     }[konu]
@@ -104,8 +106,12 @@ def deney(konu, dosya, epoch=10, batch=32, cikti="sonuclar"):
         np.random.seed(SEED)
         tf.random.set_seed(SEED)
         basla = time.perf_counter()
-        if ad == "lojistik":
-            model = LogisticRegression(max_iter=1000).fit(a, y)
+        if not boyut:
+            from sklearn.ensemble import RandomForestClassifier
+            from sklearn.svm import SVC
+            model = {"lojistik": LogisticRegression(max_iter=1000),
+                     "orman": RandomForestClassifier(n_estimators=200, random_state=SEED),
+                     "svm": SVC(probability=True, random_state=SEED)}[ad].fit(a, y)
             olasilik = lambda x: model.predict_proba(x)[:, 1]
         else:
             model = tf.keras.Sequential()
