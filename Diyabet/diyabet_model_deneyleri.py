@@ -29,7 +29,7 @@ tf.random.set_seed(SEED)
 # 1. Veri Setini Bul ve Yükle
 # =========================================================
 csv_candidates = [
-    'diabetes_prediction_dataset.csv',
+    'diyabet_verileri.csv',
     'diabetes_prediction_dataset (1).csv'
 ]
 csv_path = next((p for p in csv_candidates if os.path.exists(p)), None)
@@ -215,8 +215,8 @@ print("=" * 95)
 print(results_df.to_string())
 print("=" * 95)
 
-results_df.to_csv("sonuclar.csv")
-with open("sonuclar.json", "w", encoding="utf-8") as f:
+results_df.to_csv("diyabet_metrikleri.csv")
+with open("diyabet_metrikleri.json", "w", encoding="utf-8") as f:
     json.dump(results, f, indent=4, ensure_ascii=False)
 
 # =========================================================
@@ -232,7 +232,7 @@ plt.xticks(rotation=20, ha='right')
 plt.grid(axis='y', linestyle='--', alpha=0.5)
 plt.legend(loc='lower right')
 plt.tight_layout()
-plt.savefig("karsilastirma_grafikleri.png", dpi=150)
+plt.savefig("diyabet_model_karsilastirmasi.png", dpi=150)
 plt.close()
 
 # Grafik 2: Tüm Deneylerin Confusion Matrix Görselleri
@@ -248,11 +248,11 @@ for idx, (exp_name, cm) in enumerate(cms.items()):
 axes[-1].axis('off')
 plt.suptitle("Deneylere Göre Karmaşıklık Matrisleri (Confusion Matrices)", fontsize=14, fontweight='bold')
 plt.tight_layout()
-plt.savefig("confusion_matrices.png", dpi=150)
+plt.savefig("diyabet_hata_matrisleri.png", dpi=150)
 plt.close()
 
 print("\nDosyalar başarıyla kaydedildi:")
-print(" - sonuclar.csv")
-print(" - sonuclar.json")
-print(" - karsilastirma_grafikleri.png")
-print(" - confusion_matrices.png")
+print(" - diyabet_metrikleri.csv")
+print(" - diyabet_metrikleri.json")
+print(" - diyabet_model_karsilastirmasi.png")
+print(" - diyabet_hata_matrisleri.png")

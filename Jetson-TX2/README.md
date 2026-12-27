@@ -34,7 +34,7 @@ Giriş (10.000) → Dense(16, relu) → Dropout(0.5) → Dense(16, relu) → Dro
 | Dropout'suz (v1 modeli) | 0.2717 (4. epoch) | 0.7020 | 0.8672 |
 | **Dropout(0.5) (v2)** | 0.2761 (6. epoch) | **0.5521** | **0.8857** |
 
-![Dropout karşılaştırması](jetson_sonuclari/grafikler/09.png)
+![Dropout karşılaştırması](jetson_sonuclari/grafikler/jetson_09.png)
 
 **Yorum:**
 - Dropout, aşırı öğrenmenin başladığı noktayı **4. epoch'tan 6. epoch'a** erteledi.
@@ -42,7 +42,7 @@ Giriş (10.000) → Dense(16, relu) → Dropout(0.5) → Dense(16, relu) → Dro
 - Eğitim ve doğrulama kaybı arasındaki fark (genelleme açığı) her epoch'ta daha küçük kalıyor.
 - En düşük doğrulama kaybı iki modelde de hemen hemen aynı (≈0.27). Yani dropout modelin ulaşabildiği en iyi sonucu büyütmedi ama modeli ezberlemeye karşı **daha dayanıklı** hale getirdi.
 
-![Aşırı öğrenme grafiği](jetson_sonuclari/grafikler/08.png)
+![Aşırı öğrenme grafiği](jetson_sonuclari/grafikler/jetson_08.png)
 
 ### Son model (dropout'lu, 6 epoch, tüm eğitim verisi) — test sonuçları
 
@@ -56,7 +56,7 @@ Giriş (10.000) → Dense(16, relu) → Dropout(0.5) → Dense(16, relu) → Dro
 
 Karşılaştırma için: v1'in (dropout'suz, 4 epoch) Colab'daki test doğruluğu 0.8842'ydi.
 
-![Tahmin olasılıkları ve karışıklık matrisi](jetson_sonuclari/grafikler/11.png)
+![Tahmin olasılıkları ve karışıklık matrisi](jetson_sonuclari/grafikler/jetson_11.png)
 
 Model kapasitesi deneyi (Jetson TX2, dropout'suz):
 
@@ -70,7 +70,7 @@ Model kapasitesi deneyi (Jetson TX2, dropout'suz):
 - "This movie was fantastic, I loved the acting and the story" → olumlu olasılığı **0.859**
 - "Terrible film, boring plot and a complete waste of time" → olumlu olasılığı **0.031**
 
-Tüm grafikler [`jetson_sonuclari/grafikler/`](jetson_sonuclari/grafikler/) klasöründe, çalıştırmanın tam çıktısı da [`jetson_sonuclari/calisma.log`](jetson_sonuclari/calisma.log) dosyasında.
+Tüm grafikler [`jetson_sonuclari/grafikler/`](jetson_sonuclari/grafikler/) klasöründe, çalıştırmanın tam çıktısı da [`jetson_sonuclari/jetson_egitim_kaydi.log`](jetson_sonuclari/jetson_egitim_kaydi.log) dosyasında.
 
 ---
 
@@ -87,19 +87,19 @@ Tüm grafikler [`jetson_sonuclari/grafikler/`](jetson_sonuclari/grafikler/) klas
 | 7 | Eski hücre çıktıları temizlendi | Dropout'suz modele aittiler, yanıltıcıydılar |
 | 8 | Açıklama hücresine `layers.Dropout(rate)` açıklaması eklendi | Notebook'un diğer açıklamalarıyla tutarlı olsun diye |
 
-### Jetson için `.py` sürümü (`IMDB_gelistirilmis_v2_jetson.py`)
+### Jetson için `.py` sürümü (`jetson_dropout_egitimi.py`)
 Jetson'da Jupyter olmadığı için notebook'un kod hücreleri tek bir Python dosyasına çevrildi. Notebook'tan farkları:
-- `plt.show()` grafikleri ekrana açmak yerine `grafikler/01.png, 02.png, …` olarak kaydediyor.
+- `plt.show()` grafikleri ekrana açmak yerine `grafikler/jetson_01.png, jetson_02.png, …` olarak kaydediyor.
 - Notebook'ta hücrenin son satırı otomatik gösterilir. `.py`'de bu satırlar `print(...)` içine alındı.
 - TensorFlow GPU belleği için `set_memory_growth` açıldı. Jetson'da CPU ve GPU aynı 8 GB RAM'i paylaşıyor.
-- **Bellek yaması:** İlk `model.fit` çağrısında 15.000 × 10.000 boyutlu eğitim verisi (~600 MB) tek seferde GPU'ya kopyalanınca `Dst tensor is not initialized` hatası alındı ([ilk çalıştırma logu](jetson_sonuclari/calisma_1_bellek_hatasi.log)). TX2'de CPU ve GPU aynı 8 GB RAM'i paylaştığı için bellek yetmedi. Hatadan önce ilk 5 grafik kaydedilmişti. 100 MB'tan büyük diziler artık `fit/evaluate/predict` sırasında `tf.data` ile 512'lik parçalar halinde gönderiliyor. Yama yalnızca `.py` dosyasında var, `.ipynb` aynen kaldı. Model ve sonuçlar değişmiyor.
+- **Bellek yaması:** İlk `model.fit` çağrısında 15.000 × 10.000 boyutlu eğitim verisi (~600 MB) tek seferde GPU'ya kopyalanınca `Dst tensor is not initialized` hatası alındı ([ilk çalıştırma logu](jetson_sonuclari/jetson_bellek_hatasi.log)). TX2'de CPU ve GPU aynı 8 GB RAM'i paylaştığı için bellek yetmedi. Hatadan önce ilk 5 grafik kaydedilmişti. 100 MB'tan büyük diziler artık `fit/evaluate/predict` sırasında `tf.data` ile 512'lik parçalar halinde gönderiliyor. Yama yalnızca `.py` dosyasında var, `.ipynb` aynen kaldı. Model ve sonuçlar değişmiyor.
 
 ---
 
 ## Nasıl çalıştırılır
 
 ### Google Colab
-`IMDB_gelistirilmis_v2.ipynb` dosyasını Colab'da açıp **Çalışma zamanı → Tümünü çalıştır** demek yeterli. Ek kurulum gerekmiyor.
+`imdb_dropout_deneyi.ipynb` dosyasını Colab'da açıp **Çalışma zamanı → Tümünü çalıştır** demek yeterli. Ek kurulum gerekmiyor.
 
 ### Jetson TX2
 TensorFlow kurulduktan sonra ([kurulum notları](#jetson-tx2-kurulum-notları)). Kart, laptoptan **SSH** ile uzaktan yönetildi:
@@ -112,12 +112,12 @@ hostname -I
 ssh nvidia@<kartın-ip-adresi>
 
 # Dosyayı laptoptan karta kopyalama:
-scp IMDB_gelistirilmis_v2_jetson.py nvidia@<kartın-ip-adresi>:~/imdb_v2/
+scp jetson_dropout_egitimi.py nvidia@<kartın-ip-adresi>:~/imdb_v2/
 
 # Kartta çalıştırma: nohup sayesinde SSH bağlantısı kopsa da eğitim devam eder
 cd ~/imdb_v2
-nohup python3 IMDB_gelistirilmis_v2_jetson.py > calisma.log 2>&1 &
-tail -f calisma.log   # çıktıyı canlı izlemek için
+nohup python3 jetson_dropout_egitimi.py > jetson_egitim_kaydi.log 2>&1 &
+tail -f jetson_egitim_kaydi.log   # çıktıyı canlı izlemek için
 ```
 
 - Şifresiz bağlantı için laptopta `ssh-keygen -t ed25519` ile anahtar oluşturulup kartın `~/.ssh/authorized_keys` dosyasına eklendi.
@@ -206,11 +206,11 @@ python3 -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list
 
 | Dosya | Açıklama |
 |---|---|
-| `IMDB_gelistirilmis.ipynb` | v1: hocanın orijinal notebook'u (dropout'suz) |
-| `IMDB_gelistirilmis_v2.ipynb` | v2: dropout eklenmiş, Jetson uyumlu notebook |
-| `IMDB_gelistirilmis_v2_jetson.py` | v2'nin Jetson'da Jupyter'sız çalışan `.py` sürümü |
-| `jetson_sonuclari/calisma.log` | Jetson'daki başarılı çalıştırmanın tam çıktısı |
-| `jetson_sonuclari/calisma_1_bellek_hatasi.log` | Bellek yamasından önceki ilk çalıştırma (hata) |
+| `imdb_dropout_olmadan.ipynb` | v1: hocanın orijinal notebook'u (dropout'suz) |
+| `imdb_dropout_deneyi.ipynb` | v2: dropout eklenmiş, Jetson uyumlu notebook |
+| `jetson_dropout_egitimi.py` | v2'nin Jetson'da Jupyter'sız çalışan `.py` sürümü |
+| `jetson_sonuclari/jetson_egitim_kaydi.log` | Jetson'daki başarılı çalıştırmanın tam çıktısı |
+| `jetson_sonuclari/jetson_bellek_hatasi.log` | Bellek yamasından önceki ilk çalıştırma (hata) |
 | `jetson_sonuclari/grafikler/` | Jetson'da üretilen 13 grafik |
 
 ---

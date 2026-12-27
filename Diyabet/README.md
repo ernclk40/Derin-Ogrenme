@@ -1,6 +1,6 @@
 # Diyabet Tahmini için Derin Öğrenme (DNN) — Hiperparametre ve Mimari Karşılaştırma Analizi
 
-Bu proje, **100.000** kayıt içeren diyabet veri seti (`diabetes_prediction_dataset.csv`) üzerinde kurulan bir Yapay Sinir Ağı (DNN) modelinde yapılan **5 farklı yapısal değişikliğin** model performansına etkisini **Confusion Matrix, Precision, Recall, Specificity, F1-Score ve ROC-AUC** metrikleri üzerinden karşılaştırmalı olarak incelemektedir.
+Bu proje, **100.000** kayıt içeren diyabet veri seti (`diyabet_verileri.csv`) üzerinde kurulan bir Yapay Sinir Ağı (DNN) modelinde yapılan **5 farklı yapısal değişikliğin** model performansına etkisini **Confusion Matrix, Precision, Recall, Specificity, F1-Score ve ROC-AUC** metrikleri üzerinden karşılaştırmalı olarak incelemektedir.
 
 > **Veri Seti Özeti:** 100.000 satır, 9 sütun, 0 eksik değer. Hedef değişken dengesiz dağılıma sahiptir: **%91,5 Diyabet Yok (0)** — **%8,5 Diyabet Var (1)**. Bu sınıf dengesizliği nedeniyle yalnızca *Accuracy* yerine *Recall, Specificity, F1* ve *AUC* metrikleri esas alınmıştır.
 
@@ -25,10 +25,10 @@ Tüm deneylerde `SEED = 42`, `epochs = 10`, `batch_size = 64` ve `Adam` optimiza
 ## 📈 Görsel Karşılaştırmalar
 
 ### Metrik Karşılaştırması
-![Deneylere Göre Metrik Karşılaştırması](karsilastirma_grafikleri.png)
+![Deneylere Göre Metrik Karşılaştırması](diyabet_model_karsilastirmasi.png)
 
 ### Karmaşıklık Matrisleri (Confusion Matrices)
-![Deneylere Göre Karmaşıklık Matrisleri](confusion_matrices.png)
+![Deneylere Göre Karmaşıklık Matrisleri](diyabet_hata_matrisleri.png)
 
 ---
 
@@ -76,10 +76,10 @@ Tüm deneylerde `SEED = 42`, `epochs = 10`, `batch_size = 64` ve `Adam` optimiza
 
 ### Proje Yapısı
 ```text
-├── diabetes_prediction_dataset.csv   # Veri seti
-├── odev2_deneyler.py                 # Tüm deneyleri çalıştıran ana kod
-├── sonuclar.csv                      # Deney metrik tablosu (CSV)
-├── sonuclar.json                     # Deney metrik tablosu (JSON)
-├── karsilastirma_grafikleri.png      # Metrik karşılaştırma grafiği
-├── confusion_matrices.png            # 7 deneyin karmaşıklık matrisleri
+├── diyabet_verileri.csv               # Veri seti
+├── diyabet_model_deneyleri.py         # Tüm deneyleri çalıştıran ana kod
+├── diyabet_metrikleri.csv             # Deney metrik tablosu (CSV)
+├── diyabet_metrikleri.json            # Deney metrik tablosu (JSON)
+├── diyabet_model_karsilastirmasi.png  # Metrik karşılaştırma grafiği
+├── diyabet_hata_matrisleri.png        # 7 deneyin karmaşıklık matrisleri
 └── README.md                         # Proje raporu ve analizler

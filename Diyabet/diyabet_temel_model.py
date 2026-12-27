@@ -13,7 +13,7 @@ from tensorflow.keras import layers
 # 1. Veri Setini Yükleme ve Ön İşleme
 # =========================================================
 print("Veri seti yükleniyor...")
-df = pd.read_csv('diabetes_prediction_dataset.csv')
+df = pd.read_csv('diyabet_verileri.csv')
 
 # Kategorik sütunları One-Hot Encoding ile sayısal hale getirme
 df_encoded = pd.get_dummies(df, columns=['gender', 'smoking_history'], drop_first=True)

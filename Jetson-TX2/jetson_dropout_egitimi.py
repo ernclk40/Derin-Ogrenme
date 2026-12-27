@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# IMDB_gelistirilmis_v2.ipynb dosyasının Jetson TX2 (Jupyter olmadan) için .py sürümü.
-# Çalıştırma:  python3 IMDB_gelistirilmis_v2_jetson.py
+# imdb_dropout_deneyi.ipynb dosyasının Jetson TX2 (Jupyter olmadan) için .py sürümü.
+# Çalıştırma:  python3 jetson_dropout_egitimi.py
 # Grafikler ekrana açılmaz; bu dosyanın yanındaki "grafikler" klasörüne PNG olarak kaydedilir.
 
 import os  # Klasör işlemleri için
@@ -16,7 +16,7 @@ _grafik_no = [0]  # Kaydedilen grafik sayacı
 def _grafikleri_kaydet(*args, **kwargs):  # plt.show() yerine çalışır: açık tüm figürleri PNG olarak kaydeder
     for num in plt.get_fignums():  # Açık her figür için
         _grafik_no[0] += 1  # Sayaç artar
-        yol = os.path.join(GRAFIK_KLASORU, "%02d.png" % _grafik_no[0])  # Dosya adı: 01.png, 02.png ...
+        yol = os.path.join(GRAFIK_KLASORU, "jetson_%02d.png" % _grafik_no[0])  # Dosya adı: jetson_01.png, jetson_02.png ...
         plt.figure(num).savefig(yol, dpi=100, bbox_inches="tight")  # Figürü kaydeder
         print("[grafik kaydedildi] " + yol)  # Bilgi verir
     plt.close("all")  # Belleği boşaltmak için figürleri kapatır

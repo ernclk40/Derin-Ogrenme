@@ -122,7 +122,7 @@ jupyter YOK
 | Eksik | Karar | Neden |
 |---|---|---|
 | TensorFlow | NVIDIA'nın JetPack 4.6.1 için hazırladığı paketi kurmak | Kartın GPU'sunu kullanabilen tek yol bu |
-| Jupyter | Kurmamak. Notebook'u `.py` dosyasına çevirmek (`IMDB_gelistirilmis_v2_jetson.py`) | Disk az, ekstra paket kurmamak için. Grafikler ekrana açılmak yerine PNG olarak kaydediliyor. |
+| Jupyter | Kurmamak. Notebook'u `.py` dosyasına çevirmek (`jetson_dropout_egitimi.py`) | Disk az, ekstra paket kurmamak için. Grafikler ekrana açılmak yerine PNG olarak kaydediliyor. |
 | scikit-learn | Kurmamak. ROC/AUC hesabını numpy ile yazmak | Sadece bir grafik için koca bir kütüphane kurmaya gerek yok |
 
 ## Adım 5 – Sistem kütüphaneleri
@@ -279,10 +279,10 @@ python3 -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list
 
 ```bash
 # Laptopta:
-scp IMDB_gelistirilmis_v2_jetson.py nvidia@<kartın-ip-adresi>:~/imdb_v2/
+scp jetson_dropout_egitimi.py nvidia@<kartın-ip-adresi>:~/imdb_v2/
 # Kartta:
 cd ~/imdb_v2
-nohup python3 IMDB_gelistirilmis_v2_jetson.py > calisma.log 2>&1 &
+nohup python3 jetson_dropout_egitimi.py > jetson_egitim_kaydi.log 2>&1 &
 ```
 
 İlk 5 grafik kaydedildi, ama ilk `model.fit` çağrısında program durdu:
@@ -293,7 +293,7 @@ Failed copying input tensor from /job:localhost/replica:0/task:0/device:CPU:0 to
 
 **Sebep:** 15.000 × 10.000 boyutlu eğitim verisi (`float32`, yaklaşık **600 MB**) tek parça halinde GPU'ya kopyalanmaya çalışıldı. TX2'de CPU ve GPU aynı 8 GB RAM'i paylaşıyor. Başlangıçta kullanılabilir RAM yaklaşık 5 GB'tı, ve veri, modelin kendisi ve TensorFlow birlikte belleğe sığmadı.
 
-Hatalı çalıştırmanın logu [`jetson_sonuclari/calisma_1_bellek_hatasi.log`](../jetson_sonuclari/calisma_1_bellek_hatasi.log) olarak saklandı.
+Hatalı çalıştırmanın logu [`jetson_sonuclari/jetson_bellek_hatasi.log`](../jetson_sonuclari/jetson_bellek_hatasi.log) olarak saklandı.
 
 ## Adım 12 – Bellek yaması ve başarılı çalıştırma
 
@@ -308,7 +308,7 @@ Script yeniden başlatıldı ve bu kez sonuna kadar çalıştı:
 - Sonuçlar laptopa kopyalandı ([`jetson_sonuclari/`](../jetson_sonuclari/)):
   ```powershell
   # (özetle, laptopta)
-  scp -r nvidia@<kartın-ip-adresi>:~/imdb_v2/calisma.log nvidia@<kartın-ip-adresi>:~/imdb_v2/grafikler jetson_sonuclari/
+  scp -r nvidia@<kartın-ip-adresi>:~/imdb_v2/jetson_egitim_kaydi.log nvidia@<kartın-ip-adresi>:~/imdb_v2/grafikler jetson_sonuclari/
   ```
 
 ## Adım 13 – Sonuçlar
@@ -320,7 +320,7 @@ Script yeniden başlatıldı ve bu kez sonuna kadar çalıştı:
 | Dropout'suz | 0,2717 (4. epoch) | 0,7020 | 0,8672 |
 | **Dropout(0.5)** | 0,2761 (6. epoch) | **0,5521** | **0,8857** |
 
-![Dropout karşılaştırması](../jetson_sonuclari/grafikler/09.png)
+![Dropout karşılaştırması](../jetson_sonuclari/grafikler/jetson_09.png)
 
 - Dropout aşırı öğrenmeyi **azalttı ve geciktirdi**. En iyi nokta 4. epoch'tan 6. epoch'a kaydı ve 20. epoch'taki doğrulama kaybı 0,70'ten 0,55'e düştü.
 - Aşırı öğrenmeyi tamamen engellemedi. En iyi noktadaki başarı iki modelde neredeyse aynı.
