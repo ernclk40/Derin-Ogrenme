@@ -1,16 +1,18 @@
-# Derin öğrenme deneyleri
+# Derin öğrenme
 
-[AND kapısı](Ödev%201.py) ile başlayan çalışmalar, regresyon ve ikili sınıflandırma deneyleriyle devam ediyor. Defterlerdeki grafikler yerel eğitimden sonra oluşur. Depoda veri seti, ölçülmüş cihaz sonucu veya hazır skor bulunmuyor.
-
-| Defter | Deney | İncelenecek ölçüm |
+| Çalışma | İçerik | Sonuç veya çıktı |
 |---|---|---|
-| [01 · Regresyon](01_regresyon.ipynb) | [Mevcut deneyin](Ödev-DeepLearning/experiment.py) parametre grupları | Grup içi RMSE aralığı |
-| [02 · Diyabet](02_diyabet.ipynb) | 16, 64, 64→16 nöron ve son ağda iki dropout oranı | Duyarlılık ve yanlış pozitif sayısı |
-| [03 · Karaciğer](03_karaciger.ipynb) | Lojistik regresyon ve 32→8 nöronlu ağ | ROC-AUC ve özgüllük |
-| [04 · IMDb](04_imdb.ipynb) | 32 birimli LSTM, %0 ve %35 dropout | Eğitim ve doğrulama kaybı |
-| [05 · Jetson TX2](05_jetson.ipynb) | 16 birimli LSTM, küçük mini partiler | Eğitim süresi ve doğrulama kaybı |
+| [Perceptron](Perceptron) | AND kapısı | 18. epoch sonunda dört doğru tahmin |
+| [Regresyon](Regresyon) | Sinüs fonksiyonunun sinir ağıyla modellenmesi | [Rapor](Regresyon/odev_raporu.docx) |
+| [Meta parametreler](Meta-Parametre) | Altı parametre grubunda hata analizi | [Regresyon raporundan altı grafik](Meta-Parametre/grafikler) |
+| [Diyabet](Diyabet) | Beş ağ yapılandırması | %20 dropout ile test AUC 0,973 ve F1 0,791 |
+| [IMDb](IMDb) | TF-IDF ve LSTM ile duygu analizi | [TF-IDF raporu](IMDb/IMDb_Dokuman.docx) ve iki LSTM defteri |
+| [Karaciğer](Karaciger) | Lojistik regresyon, rastgele orman, SVM ve sinir ağı | Lojistik regresyon ile test AUC 0,808 |
+| [Jetson TX2](Jetson-TX2) | 16 birimli LSTM ve dropout | Cihazda çalıştırılacak deney ve analiz defterleri |
 
-[Mevcut IMDb çalışması](IMDB/imdb.py) TF-IDF ve lojistik regresyon kullanıyor. Yeni metin deneyleri tekrar eden yorumları ayıklıyor. Modelleri doğrudan karşılaştırmak için aynı yorumları aynı eğitim ve test gruplarında kullanmak gerekir.
+Diyabet ve karaciğer sonuçları bu depodaki kodla CPU üzerinde üretildi. İlgili klasörlerde veri kaynağı, test sonuçları ve grafikler yer alıyor. IMDb ve Jetson klasörlerinde önce ilk defteri, sonra aynı dizindeki v2 defterini çalıştırın. v2 modeli yeniden eğitmeden yanlış tahminleri inceler.
+
+[Mevcut IMDb çalışması](IMDb/imdb.py) TF-IDF ve lojistik regresyon kullanıyor. Yeni metin deneyleri tekrar eden yorumları ayıklıyor. Modelleri doğrudan karşılaştırmak için aynı yorumları aynı eğitim ve test gruplarında kullanmak gerekir.
 
 ## Masaüstünde başlatma
 
@@ -21,7 +23,7 @@ python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-Regresyon defteri için önce `Ödev-DeepLearning` klasöründe `python experiment.py` çalıştırın. Defter bu klasördeki `results/summary.csv` dosyasını okur. Diğer defterler birbirinden bağımsızdır.
+Regresyon defteri için önce `Regresyon` klasöründe `python experiment.py` çalıştırın. Defter bu klasördeki `results/summary.csv` dosyasını okur. Diğer defterler birbirinden bağımsızdır.
 
 ## Veri dosyaları
 
@@ -30,14 +32,14 @@ Kullanım izniniz olan CSV dosyalarını yerel `veri/` klasörüne yerleştirin.
 | Dosya | Beklenen içerik |
 |---|---|
 | diabetes_prediction_dataset.csv | Başlıklı Diabetes Prediction Dataset. Hedef diabetes (0 veya 1). Kimlik ve satır numaralarını çıkarın. |
-| indian_liver_patient.csv | Başlıksız ILPD. Sırayla yaş, cinsiyet, toplam ve direkt bilirubin, alkalen fosfataz, SGPT, SGOT, toplam protein, albümin, A/G oranı ve sınıf. 1 pozitif, 2 negatif. |
+| indian_liver_patient.csv | Başlıksız veya son sütun başlığı Dataset olan ILPD. Sırayla yaş, cinsiyet, toplam ve direkt bilirubin, alkalen fosfataz, SGPT, SGOT, toplam protein, albümin, A/G oranı ve sınıf. 1 pozitif, 2 negatif. |
 | imdb.csv | review ve sentiment sütunları. Etiketler positive ve negative. |
 
 ## Komut satırından eğitim
 
 ```sh
-python deneyler.py diyabet veri/diabetes_prediction_dataset.csv
-python deneyler.py karaciger veri/indian_liver_patient.csv
+python Diyabet/egit.py
+python Karaciger/egit.py
 python deneyler.py imdb veri/imdb.csv
 ```
 
