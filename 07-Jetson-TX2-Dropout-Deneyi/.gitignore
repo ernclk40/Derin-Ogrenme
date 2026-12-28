@@ -1,8 +1,0 @@
-.ipynb_checkpoints/
-__pycache__/
-*.pyc
-
-# Yerelde kalan dosyalar (grup üyelerinin bilgileri, IP adresi, SSH çıktısı)
-Sunum_*.html
-yan_sohbet_*.md
-Yeni Metin Belgesi.txt
